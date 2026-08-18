@@ -15,8 +15,11 @@ import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
         value = "edu.pe.cibertec.ciberbank.stepdefinitions"
 )
 @ConfigurationParameter(
+
+
         key = "cucumber.plugin",
-        value = "io.cucumber.core.plugin.SerenityReporterParallel"
+        // SerenityReporterParallel por SerenityReporter
+        value = "io.cucumber.core.plugin.SerenityReporter"
 )
 public class LoginRunner {
 }

@@ -20,7 +20,7 @@ import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
 )
 @ConfigurationParameter(
         key = "cucumber.filter.tags",
-        value = "@Cierre"
+        value = "@movimientos"
 )
 public class MovimientosRunner {
 }

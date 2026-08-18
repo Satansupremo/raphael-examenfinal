@@ -20,7 +20,7 @@ import static io.cucumber.junit.platform.engine.Constants.GLUE_PROPERTY_NAME;
 )
 @ConfigurationParameter(
         key = "cucumber.filter.tags",
-        value = "@transferencia" // FILTRO DE ORO: Solo ejecuta el feature de transferencias
+        value = "@transferencia"
 )
 public class TransferenciaRunner {
 }

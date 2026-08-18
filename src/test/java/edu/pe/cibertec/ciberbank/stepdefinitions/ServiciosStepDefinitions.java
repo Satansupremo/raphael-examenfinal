@@ -53,6 +53,7 @@ public class ServiciosStepDefinitions {
         );
     }
 
+
     @Entonces("debería ver el titular {string}")
     public void deberia_ver_el_titular(String titular) {
         theActorInTheSpotlight().should(

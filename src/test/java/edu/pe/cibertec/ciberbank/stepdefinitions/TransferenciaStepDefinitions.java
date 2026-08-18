@@ -34,27 +34,22 @@ public class TransferenciaStepDefinitions {
 
     @Before
     public void preparaEscenario() {
-        // Inicializa el reparto de actores de forma limpia sin colapsar la sesión de Appium
         OnStage.setTheStage(new OnlineCast());
     }
 
     @After
     public void cierraEscenario() {
-        // Liberamos el driver de manera limpia delegándoselo por completo a Serenity
         OnStage.drawTheCurtain();
     }
 
     @Dado("que Jaime inició sesión con el usuario {string}")
     public void que_jaime_inicio_sesion_con_el_usuario(String usuario) {
         theActorCalled("Jaime").attemptsTo(
-                // 1. Esperamos de forma segura la pantalla inicial de Login
                 EsperarLaPantallaDeLogin.queSeMuestre(),
 
-                // 2. SOLUCIÓN COMPATIBILIDAD: Presionamos el botón gráfico oficial para limpiar el SQLite
                 WaitUntil.the(LoginScreen.BOTON_REINICIAR_DATOS, isVisible()).forNoMoreThan(10).seconds(),
                 Click.on(LoginScreen.BOTON_REINICIAR_DATOS),
 
-                // 3. Procedemos a meter las credenciales sembradas limpias del examen
                 IniciarSesion.con(usuario, CLAVE_GENERAL)
         );
     }
@@ -79,7 +74,6 @@ public class TransferenciaStepDefinitions {
                 WaitUntil.the(TransferenciaScreen.opcionBeneficiario(beneficiario), isVisible()).forNoMoreThan(15).seconds(),
                 Click.on(TransferenciaScreen.opcionBeneficiario(beneficiario)),
 
-                // Limpiamos la caja e ingresamos el monto solicitado
                 WaitUntil.the(TransferenciaScreen.INP_MONTO, isVisible()).forNoMoreThan(10).seconds(),
                 Enter.theValue(monto).into(TransferenciaScreen.INP_MONTO),
 
@@ -111,10 +105,12 @@ public class TransferenciaStepDefinitions {
         theActorInTheSpotlight().attemptsTo(
                 WaitUntil.the(ConstanciaScreen.LBL_SALDO_ACTUALIZADO, isVisible()).forNoMoreThan(10).seconds(),
 
-                // SOLUCIÓN DEFINITIVA SALDOS ACUMULADOS: Validamos de forma inteligente que contenga formato de moneda S/ con números
+
+
                 Ensure.that(ConstanciaScreen.LBL_SALDO_ACTUALIZADO).text().matches("^S/\\s*\\d{1,3}(,\\d{3})*(\\.\\d{2})?$"),
 
-                // Presionamos el botón nativo para salir de la constancia y dejar la app limpia para el siguiente test
+
+
                 Click.on(ConstanciaScreen.BTN_IR_INICIO)
         );
     }

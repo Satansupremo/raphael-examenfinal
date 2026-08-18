@@ -68,6 +68,8 @@ public class LoginStepDefinitions {
         );
     }
 
+
+
     @Y("el saldo mostrado debería ser {string}")
     public void el_saldo_mostrado_deberia_ser(String saldo) {
         theActorInTheSpotlight().attemptsTo(
@@ -75,6 +77,7 @@ public class LoginStepDefinitions {
                 Ensure.that(DasboardScreen.SALDO_PRINCIPAL).text().isEqualTo(saldo)
         );
     }
+
 
     @Entonces("debería ver el mensaje de error {string}")
     public void deberia_ver_el_mensaje_de_error(String mensaje) {
